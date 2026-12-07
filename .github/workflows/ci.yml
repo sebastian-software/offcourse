@@ -44,14 +44,6 @@ jobs:
       - name: Build package
         run: pnpm build
 
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./coverage/lcov.info
-          fail_ci_if_error: false
-          verbose: true
-
   compatibility:
     runs-on: ${{ matrix.os }}
 
@@ -110,10 +102,3 @@ jobs:
 
       - name: Run integration tests with coverage
         run: pnpm test:integration --coverage
-
-      - name: Upload integration coverage to Codecov
-        uses: codecov/codecov-action@v7
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./coverage-integration/lcov.info
-          fail_ci_if_error: false
